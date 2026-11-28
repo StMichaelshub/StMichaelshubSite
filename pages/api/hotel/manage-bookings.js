@@ -5,7 +5,7 @@ import HotelTableReservation from "@/models/HotelTableReservation";
 import { createMailTransport, getMailFromAddress } from "@/lib/mail";
 import { buildHotelManageBookingsUrl } from "@/lib/hotelReservationAccess";
 import { createHotelEmailHtml, HOTEL_BRAND_NAME } from "@/lib/hotelEmailTemplates";
-import { STORE_DETAILS } from "@/lib/storeDetails";
+import { getSiteContactDetails } from "@/lib/siteLocation";
 import { normalizeCustomerEmail } from "@/lib/customerAuth";
 
 function normalizeReference(value) {
@@ -107,10 +107,12 @@ async function sendCancellationEmails({ kind, reservation, req }) {
       { label: "Phone", value: reservation.phone },
     ].filter(Boolean);
 
+    // Business alerts go to the hotel location's email from the inventory setup.
+    const hotelDeskEmail = (await getSiteContactDetails("hotel")).email;
     await Promise.all([
       transporter.sendMail({
         from: getMailFromAddress(HOTEL_BRAND_NAME),
-        to: STORE_DETAILS.email,
+        to: hotelDeskEmail,
         subject:
           kind === "stay"
             ? `Hotel booking cancelled by guest: ${reservation.roomName || "Stay request"}`

@@ -1,9 +1,10 @@
 import Head from "next/head";
 import Link from "next/link";
 import { useRouter } from "next/router";
+import { useSiteDetails } from "@/lib/useSiteDetails";
 import Header from "@/components/Header";
 import Center from "@/components/Center";
-import { RESOURCE_LINKS, STORE_DETAILS } from "@/lib/storeDetails";
+import { RESOURCE_LINKS } from "@/lib/storeDetails";
 import {
   getPublicSiteLinkLabel,
   getPublicScopedHref,
@@ -28,7 +29,9 @@ export default function PolicyPageLayout({
   const activeSiteKey = normalizePublicSite(inferPublicSiteFromPath(router.pathname));
   const site = getPublicSiteConfig(activeSiteKey);
   const isHotelSite = site.key === "hotel";
-  const businessLabel = isHotelSite ? site.displayName : STORE_DETAILS.businessName;
+  // Details of this site's own inventory location (store or hotel).
+  const siteDetails = useSiteDetails(activeSiteKey);
+  const businessLabel = siteDetails.businessName;
   const contactLabel = isHotelSite ? "Email reservations" : "Email the store";
   const resolvedEyebrow = eyebrow || (isHotelSite ? "Hotel policy" : "Store policy");
   const resolvedBackLabel = backLabel || (isHotelSite ? "Back to hotel home" : "Back to home");
@@ -120,19 +123,22 @@ export default function PolicyPageLayout({
                 <div className="mt-4 space-y-3 text-sm leading-7 text-[rgba(18,52,60,0.78)]">
                   <p><span className="font-semibold text-[var(--foreground-strong)]">Business:</span> {businessLabel}</p>
                   <p><span className="font-semibold text-[var(--foreground-strong)]">Side:</span> {site.displayName}</p>
-                  <p><span className="font-semibold text-[var(--foreground-strong)]">Phone:</span> {STORE_DETAILS.phoneNumbers.join(", ")}</p>
-                  <p><span className="font-semibold text-[var(--foreground-strong)]">Email:</span> {STORE_DETAILS.email}</p>
-                  <p><span className="font-semibold text-[var(--foreground-strong)]">Country:</span> {STORE_DETAILS.country}</p>
-                  <p><span className="font-semibold text-[var(--foreground-strong)]">Location Code:</span> {STORE_DETAILS.locationCode}</p>
+                  <p><span className="font-semibold text-[var(--foreground-strong)]">Phone:</span> {siteDetails.phoneNumbers.join(", ")}</p>
+                  <p><span className="font-semibold text-[var(--foreground-strong)]">Email:</span> {siteDetails.email}</p>
+                  {siteDetails.address && (
+                    <p><span className="font-semibold text-[var(--foreground-strong)]">Address:</span> {siteDetails.address}</p>
+                  )}
+                  <p><span className="font-semibold text-[var(--foreground-strong)]">Country:</span> {siteDetails.country}</p>
+                  <p><span className="font-semibold text-[var(--foreground-strong)]">Location Code:</span> {siteDetails.locationCode}</p>
                 </div>
                 <div className="mt-4 grid gap-3 sm:grid-cols-2">
                   <a
-                    href={`mailto:${STORE_DETAILS.email}`}
+                    href={`mailto:${siteDetails.email}`}
                     className={`${isHotelSite ? "hotel-button-secondary" : "theme-footer-link text-[var(--foreground-strong)]"} break-all rounded-2xl px-4 py-3 text-sm font-medium text-center`}
                   >
                     {contactLabel}
                   </a>
-                  {STORE_DETAILS.phoneNumbers.map((phoneNumber) => (
+                  {siteDetails.phoneNumbers.map((phoneNumber) => (
                     <a
                       key={phoneNumber}
                       href={`tel:${phoneNumber}`}

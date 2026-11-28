@@ -3,7 +3,8 @@ import { useRouter } from "next/router";
 import { useEffect, useState } from "react";
 import Center from "./Center";
 import SocialLinks from "@/components/SocialLinks";
-import { COMPANY_LINKS, POLICY_LINKS, STORE_DETAILS } from "@/lib/storeDetails";
+import { COMPANY_LINKS, POLICY_LINKS } from "@/lib/storeDetails";
+import { useSiteDetails } from "@/lib/useSiteDetails";
 import {
   PUBLIC_SITE_KEYS,
   getPublicScopedHref,
@@ -21,6 +22,8 @@ export default function Footer() {
   const site = getPublicSiteConfig(activeSiteKey);
   const isHotelSite = site.key === PUBLIC_SITE_KEYS.HOTEL;
   const [socialLinks, setSocialLinks] = useState([]);
+  // Contact details of this site's own inventory location (store or hotel).
+  const siteDetails = useSiteDetails(activeSiteKey);
 
   const scoped = (links) =>
     links.map((link) => ({
@@ -36,7 +39,7 @@ export default function Footer() {
   const helpLinks = [...scoped(COMPANY_LINKS), ...scoped(POLICY_LINKS)];
   const otherSiteKey = isHotelSite ? PUBLIC_SITE_KEYS.STORE : PUBLIC_SITE_KEYS.HOTEL;
   const otherSite = getPublicSiteConfig(otherSiteKey);
-  const legalName = isHotelSite ? site.displayName : STORE_DETAILS.businessName;
+  const legalName = siteDetails.businessName;
 
   useEffect(() => {
     let cancelled = false;
@@ -106,17 +109,18 @@ export default function Footer() {
             <div>
               <p className={headingClass}>Contact</p>
               <ul className="mt-3 grid gap-2 text-sm">
-                {STORE_DETAILS.phoneNumbers.map((phoneNumber) => (
+                {siteDetails.phoneNumbers.map((phoneNumber) => (
                   <li key={phoneNumber}>
                     <a href={`tel:${phoneNumber}`} className={`${accentClass} font-semibold`}>{phoneNumber}</a>
                   </li>
                 ))}
                 <li>
-                  <a href={`mailto:${STORE_DETAILS.email}`} className={`${accentClass} break-all font-semibold`}>
-                    {STORE_DETAILS.email}
+                  <a href={`mailto:${siteDetails.email}`} className={`${accentClass} break-all font-semibold`}>
+                    {siteDetails.email}
                   </a>
                 </li>
-                <li className={mutedClass}>{STORE_DETAILS.country}</li>
+                {siteDetails.address && <li className={mutedClass}>{siteDetails.address}</li>}
+                <li className={mutedClass}>{siteDetails.country}</li>
               </ul>
             </div>
           </div>

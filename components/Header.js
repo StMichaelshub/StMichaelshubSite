@@ -15,7 +15,8 @@ import {
   faUser,
 } from "@fortawesome/free-solid-svg-icons";
 import { useRouter } from "next/router";
-import { COMPANY_LINKS, STORE_DETAILS } from "@/lib/storeDetails";
+import { COMPANY_LINKS } from "@/lib/storeDetails";
+import { useSiteDetails } from "@/lib/useSiteDetails";
 import {
   PUBLIC_SITE_KEYS,
   getPublicScopedHref,
@@ -40,6 +41,8 @@ export default function Header({ siteKey }) {
   const site = getPublicSiteConfig(activeSiteKey);
   const isHotelSite = activeSiteKey === PUBLIC_SITE_KEYS.HOTEL;
   const showCart = site.showCart !== false;
+  // Phone and email of this site's own inventory location (store or hotel).
+  const siteDetails = useSiteDetails(activeSiteKey);
 
   const navLinks = (site.navLinks || [])
     .filter((link) => link.href !== "/")
@@ -152,13 +155,13 @@ export default function Header({ siteKey }) {
             <div className="flex items-center justify-between gap-3 px-4 py-1.5 sm:px-6">
               {siteSwitcher}
               <div className="hidden items-center gap-5 text-xs font-medium sm:flex">
-                <a href={`tel:${STORE_DETAILS.phoneNumbers[0]}`} className="inline-flex items-center gap-2 hover:underline">
+                <a href={`tel:${siteDetails.phoneNumbers[0]}`} className="inline-flex items-center gap-2 hover:underline">
                   <FontAwesomeIcon icon={faPhone} className="text-[0.7rem]" />
-                  {STORE_DETAILS.phoneNumbers[0]}
+                  {siteDetails.phoneNumbers[0]}
                 </a>
-                <a href={`mailto:${STORE_DETAILS.email}`} className="hidden items-center gap-2 hover:underline lg:inline-flex">
+                <a href={`mailto:${siteDetails.email}`} className="hidden items-center gap-2 hover:underline lg:inline-flex">
                   <FontAwesomeIcon icon={faEnvelope} className="text-[0.7rem]" />
-                  {STORE_DETAILS.email}
+                  {siteDetails.email}
                 </a>
               </div>
             </div>
@@ -317,13 +320,13 @@ export default function Header({ siteKey }) {
                   </li>
                 ))}
                 <li>
-                  <a href={`tel:${STORE_DETAILS.phoneNumbers[0]}`} className={`flex items-center gap-3 rounded-2xl px-4 py-2.5 text-sm font-medium ${theme.rowLink}`}>
-                    <FontAwesomeIcon icon={faPhone} /> Call {STORE_DETAILS.phoneNumbers[0]}
+                  <a href={`tel:${siteDetails.phoneNumbers[0]}`} className={`flex items-center gap-3 rounded-2xl px-4 py-2.5 text-sm font-medium ${theme.rowLink}`}>
+                    <FontAwesomeIcon icon={faPhone} /> Call {siteDetails.phoneNumbers[0]}
                   </a>
                 </li>
                 <li>
-                  <a href={`mailto:${STORE_DETAILS.email}`} className={`flex items-center gap-3 break-all rounded-2xl px-4 py-2.5 text-sm font-medium ${theme.rowLink}`}>
-                    <FontAwesomeIcon icon={faEnvelope} /> {STORE_DETAILS.email}
+                  <a href={`mailto:${siteDetails.email}`} className={`flex items-center gap-3 break-all rounded-2xl px-4 py-2.5 text-sm font-medium ${theme.rowLink}`}>
+                    <FontAwesomeIcon icon={faEnvelope} /> {siteDetails.email}
                   </a>
                 </li>
               </ul>

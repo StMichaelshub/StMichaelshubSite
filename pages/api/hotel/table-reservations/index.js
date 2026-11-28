@@ -7,7 +7,7 @@ import {
   createHotelReservationAccessToken,
 } from "@/lib/hotelReservationAccess";
 import { createHotelEmailHtml, HOTEL_BRAND_NAME } from "@/lib/hotelEmailTemplates";
-import { STORE_DETAILS } from "@/lib/storeDetails";
+import { getSiteContactDetails } from "@/lib/siteLocation";
 
 function normalizeString(value) {
   return typeof value === "string" ? value.trim() : "";
@@ -122,10 +122,12 @@ async function sendTableReservationEmails({ reservation, accessToken, req }) {
       reservation.specialRequests ? { label: "Notes", value: reservation.specialRequests } : null,
     ].filter(Boolean);
 
+    // Business alerts go to the hotel location's email from the inventory setup.
+    const hotelDeskEmail = (await getSiteContactDetails("hotel")).email;
     await Promise.all([
       transporter.sendMail({
         from: getMailFromAddress(HOTEL_BRAND_NAME),
-        to: STORE_DETAILS.email,
+        to: hotelDeskEmail,
         subject: `New lounge table reservation for ${reservation.guestName}`,
         text: `A new lounge table reservation has been submitted.\n\n${summary}`,
         html: createHotelEmailHtml({

@@ -1,5 +1,5 @@
 import PolicyPageLayout from "@/components/PolicyPageLayout";
-import { STORE_DETAILS } from "@/lib/storeDetails";
+import { useSiteDetails } from "@/lib/useSiteDetails";
 import { useRouter } from "next/router";
 import { getPublicSiteConfig, inferPublicSiteFromPath, normalizePublicSite } from "@/lib/publicSite";
 
@@ -7,12 +7,14 @@ export default function ContactPage() {
   const router = useRouter();
   const site = getPublicSiteConfig(normalizePublicSite(inferPublicSiteFromPath(router.pathname)));
   const isHotelSite = site.key === "hotel";
+  // Details of this site's own inventory location (store or hotel).
+  const siteDetails = useSiteDetails(site.key);
   const sections = isHotelSite
     ? [
         {
           heading: "How to reach reservations",
           body: [
-            `Guests can contact ${site.displayName} by email at ${STORE_DETAILS.email} or by phone using ${STORE_DETAILS.phoneNumbers.join(" or ")} for booking questions, arrival support, lounge reservations, and general hotel inquiries.`,
+            `Guests can contact ${site.displayName} by email at ${siteDetails.email} or by phone using ${siteDetails.phoneNumbers.join(" or ")} for booking questions, arrival support, lounge reservations, and general hotel inquiries.`,
             "For faster support, use the same email address used for the booking or table request so the hotel team can trace your reservation quickly.",
           ],
         },
@@ -35,7 +37,7 @@ export default function ContactPage() {
         {
           heading: `How to reach the ${site.shortLabel.toLowerCase()} desk`,
           body: [
-            `Customers can contact the business by email at ${STORE_DETAILS.email} or by phone using ${STORE_DETAILS.phoneNumbers.join(" or ")} for general questions, order updates, and delivery support.`,
+            `Customers can contact the business by email at ${siteDetails.email} or by phone using ${siteDetails.phoneNumbers.join(" or ")} for general questions, order updates, and delivery support.`,
             "For faster support, use the same email address connected to the order or account you are asking about.",
           ],
         },

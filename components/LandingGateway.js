@@ -4,7 +4,7 @@ import Image from "next/image";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faArrowRight, faBed, faCartShopping } from "@fortawesome/free-solid-svg-icons";
 import Center from "@/components/Center";
-import { STORE_DETAILS } from "@/lib/storeDetails";
+import { useSiteDetails } from "@/lib/useSiteDetails";
 import { PUBLIC_SITE_KEYS, getPublicSiteConfig, getPublicSitePath } from "@/lib/publicSite";
 
 const store = getPublicSiteConfig(PUBLIC_SITE_KEYS.STORE);
@@ -12,6 +12,9 @@ const hotel = getPublicSiteConfig(PUBLIC_SITE_KEYS.HOTEL);
 
 /** Front door: pick the Store or the Hotel. */
 export default function LandingGateway() {
+  const storeDetails = useSiteDetails(PUBLIC_SITE_KEYS.STORE);
+  const hotelDetails = useSiteDetails(PUBLIC_SITE_KEYS.HOTEL);
+
   return (
     <>
       <Head>
@@ -66,16 +69,23 @@ export default function LandingGateway() {
             </Link>
           </div>
 
-          <p className="mt-8 text-center text-sm theme-muted-page">
-            Need help? Call{" "}
-            <a href={`tel:${STORE_DETAILS.phoneNumbers[0]}`} className="font-semibold text-[#8d5a1f]">
-              {STORE_DETAILS.phoneNumbers[0]}
-            </a>{" "}
-            or email{" "}
-            <a href={`mailto:${STORE_DETAILS.email}`} className="font-semibold text-[#8d5a1f]">
-              {STORE_DETAILS.email}
-            </a>
-          </p>
+          <div className="mt-8 grid w-full max-w-4xl gap-2 text-center text-sm theme-muted-page sm:grid-cols-2">
+            {[
+              { label: "Store", details: storeDetails },
+              { label: "Hotel", details: hotelDetails },
+            ].map(({ label, details }) => (
+              <p key={label}>
+                {label}:{" "}
+                <a href={`tel:${details.phoneNumbers[0]}`} className="font-semibold text-[#8d5a1f]">
+                  {details.phoneNumbers[0]}
+                </a>{" "}
+                ·{" "}
+                <a href={`mailto:${details.email}`} className="break-all font-semibold text-[#8d5a1f]">
+                  {details.email}
+                </a>
+              </p>
+            ))}
+          </div>
         </div>
       </Center>
     </>

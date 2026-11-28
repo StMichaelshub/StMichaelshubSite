@@ -3,6 +3,7 @@ import mongoose from "mongoose";
 import { Product } from "@/models/Product";
 import HotelBooking from "@/models/HotelBooking";
 import { PUBLIC_SITE_KEYS, productMatchesPublicSite } from "@/lib/publicSite";
+import { getSiteContactDetails, getSiteLocationTokens } from "@/lib/siteLocation";
 import { createMailTransport, getMailFromAddress } from "@/lib/mail";
 import {
   buildHotelManageBookingsUrl,
@@ -10,7 +11,6 @@ import {
   createHotelReservationAccessToken,
 } from "@/lib/hotelReservationAccess";
 import { createHotelEmailHtml, HOTEL_BRAND_NAME } from "@/lib/hotelEmailTemplates";
-import { STORE_DETAILS } from "@/lib/storeDetails";
 
 const MS_PER_NIGHT = 24 * 60 * 60 * 1000;
 
@@ -156,10 +156,12 @@ async function sendBookingEmails({ booking, accessToken, req }) {
       booking.specialRequests ? { label: "Notes", value: booking.specialRequests } : null,
     ].filter(Boolean);
 
+    // Business alerts go to the hotel location's email from the inventory setup.
+    const hotelDeskEmail = (await getSiteContactDetails("hotel")).email;
     await Promise.all([
       transporter.sendMail({
         from: getMailFromAddress(hotelMailLabel),
-        to: STORE_DETAILS.email,
+        to: hotelDeskEmail,
         subject: `New reservation request for ${hotelMailLabel}: ${roomLabel}`,
         text: `A new reservation request has been submitted for ${hotelMailLabel}.\n\n${requestSummary}`,
         html: createHotelEmailHtml({
@@ -214,7 +216,7 @@ export default async function handler(req, res) {
     if (payload.roomId && mongoose.isValidObjectId(payload.roomId)) {
       roomProduct = await Product.findById(payload.roomId);
 
-      if (roomProduct && !productMatchesPublicSite(roomProduct, PUBLIC_SITE_KEYS.HOTEL)) {
+      if (roomProduct && !productMatchesPublicSite(roomProduct, PUBLIC_SITE_KEYS.HOTEL, await getSiteLocationTokens(PUBLIC_SITE_KEYS.HOTEL))) {
         return res.status(404).json({ message: "The selected room could not be found." });
       }
     }
