@@ -42,7 +42,11 @@ export default function ProductPage({ product, relatedProducts }) {
   const reviewSummary = getReviewSummary(reviews);
   const availableQuantity = getAvailableInventoryQuantity(product);
   const isInStock = availableQuantity > 0;
-  const storeAvailabilityLabel = isInStock ? "200 Ready" : "Currently unavailable";
+  const storeAvailabilityLabel = !isInStock
+    ? "Currently unavailable"
+    : availableQuantity <= 5
+      ? `Only ${availableQuantity} left`
+      : "In stock";
   const cartQuantity = cartProducts.find((item) => item.id === product._id)?.qty || 0;
   const hasReachedCartLimit = isInStock && cartQuantity >= availableQuantity;
   const normalizedDescription = product.description?.trim() || "";
