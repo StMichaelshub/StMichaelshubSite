@@ -174,7 +174,7 @@ export default function Header({ siteKey }) {
               <span className={`${theme.logo} shrink-0 rounded-2xl p-1.5`}>
                 <Image
                   src="/images/st-micheals-logo.png"
-                  alt="St. Michael's logo"
+                  alt="St Michael's logo"
                   width={40}
                   height={40}
                   className="size-9 object-contain"

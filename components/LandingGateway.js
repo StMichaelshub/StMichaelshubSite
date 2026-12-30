@@ -26,7 +26,7 @@ export default function LandingGateway() {
         <div className="flex min-h-screen flex-col items-center justify-center px-4 py-10 sm:px-8">
           <Image
             src="/images/st-micheals-logo.png"
-            alt="St. Michael's logo"
+            alt="St Michael's logo"
             width={96}
             height={96}
             priority
