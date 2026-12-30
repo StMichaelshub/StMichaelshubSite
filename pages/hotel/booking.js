@@ -22,14 +22,14 @@ export default function HotelBookingPage({ site, rooms }) {
               </span>
               <h1 className="mt-4 text-3xl font-bold text-[#fff1dc] sm:text-4xl">Request your room directly</h1>
               <p className="hotel-shell-muted mt-3 text-base leading-8">
-                The hotel side now runs as a direct booking experience. Choose a room type, select your dates, and send the request to the reservations desk without using a cart or stock-managed checkout.
+                Choose your room, pick your dates and send us your request. Our reservations desk will check it and get back to you to confirm your stay.
               </p>
               <div className="mt-6 grid gap-3 sm:grid-cols-2">
                 {[
-                  "Room-first reservation flow",
-                  "Arrival coordination support",
-                  "Email confirmation to guest and hotel",
-                  "Lounge and contact follow-up handled directly",
+                  "Choose the room you want",
+                  "Tell us when you'll arrive",
+                  "Confirmation by email",
+                  "Lounge tables on request",
                 ].map((item) => (
                   <div key={item} className="hotel-shell-card rounded-[1.3rem] px-4 py-4 text-sm font-semibold text-[#fff1dc]">
                     {item}

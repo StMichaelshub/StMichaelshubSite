@@ -377,7 +377,7 @@ export default function ProductPage({ product, relatedProducts }) {
                 <div className="mb-6 flex flex-col gap-2 border-b border-[rgba(31,44,51,0.08)] pb-5 sm:flex-row sm:items-end sm:justify-between">
                   <div>
                     <p className="text-[0.72rem] font-semibold uppercase tracking-[0.22em] text-[rgba(18,52,60,0.48)]">Recommended next</p>
-                    <h2 className="mt-2 text-3xl font-bold text-[var(--foreground-strong)]">More from the same catalog flow</h2>
+                    <h2 className="mt-2 text-3xl font-bold text-[var(--foreground-strong)]">More from our shop</h2>
                   </div>
                   <p className="text-sm leading-7 store-shell-muted">
                     Related picks you may also like.
@@ -658,7 +658,7 @@ export default function ProductPage({ product, relatedProducts }) {
                 <h2 className="text-3xl font-bold text-[var(--foreground-strong)]">You may also like</h2>
               </div>
               <p className="text-sm theme-muted-page">
-                More products from the same catalog flow.
+                More products from our shop.
               </p>
             </div>
 

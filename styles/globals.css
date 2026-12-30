@@ -108,9 +108,11 @@ h4 {
   z-index: 0;
 }
 
+/* One layer above the footer: the header and the phone tab bar live inside .site-main, and at the
+   same layer the footer was drawn over them (and took their taps). */
 .site-main {
   position: relative;
-  z-index: 1;
+  z-index: 2;
   flex: 1;
 }
 

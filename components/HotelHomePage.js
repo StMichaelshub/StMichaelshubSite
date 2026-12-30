@@ -15,7 +15,7 @@ export default function HotelHomePage({ site, rooms, dining, featuredRoom, secti
   const fallbackHeroImage = featuredRoom ? getPrimaryProductImage(featuredRoom.images) : PRODUCT_IMAGE_PLACEHOLDER;
   const heroImage = activeHero?.bgImage?.[0]?.full || activeHero?.image?.[0]?.full || fallbackHeroImage;
   const heroTitle = activeHero?.title || site.heroTitle;
-  const heroDescription = activeHero?.subtitle || "Discover a slower, more polished hotel experience with quiet room choices, direct reservations, and lounge moments that read like hospitality instead of ecommerce.";
+  const heroDescription = activeHero?.subtitle || "Quiet rooms, easy reservations and a relaxed lounge, all in one place.";
   const heroCtaHref = activeHero?.ctaLink || getPublicSitePath(PUBLIC_SITE_KEYS.HOTEL, "/rooms");
   const heroCtaLabel = activeHero?.ctaText || "Explore rooms";
 
@@ -134,8 +134,8 @@ export default function HotelHomePage({ site, rooms, dining, featuredRoom, secti
                 <span className="hotel-kicker inline-flex rounded-full px-4 py-2 text-xs font-semibold uppercase tracking-[0.28em] shadow-sm">
                   Lounge service
                 </span>
-                <h2 className="mt-4 text-3xl font-bold text-[var(--foreground-strong)]">Lounge and dining, without ecommerce clutter</h2>
-                <p className="hotel-muted-page mt-2 max-w-2xl">Showcase plates, drinks, and service windows like a proper hotel lounge menu instead of a stock-managed storefront.</p>
+                <h2 className="mt-4 text-3xl font-bold text-[var(--foreground-strong)]">Lounge and dining</h2>
+                <p className="hotel-muted-page mt-2 max-w-2xl">A look at our meals and drinks. Visit the lounge, or reserve a table before you come.</p>
               </div>
               <Link href={getPublicSitePath(PUBLIC_SITE_KEYS.HOTEL, "/lounge")} className="hotel-button-ghost inline-flex min-h-[3rem] items-center justify-center rounded-[1rem] px-5 py-3 text-sm font-semibold">
                 Visit the lounge page
@@ -159,15 +159,15 @@ export default function HotelHomePage({ site, rooms, dining, featuredRoom, secti
                 <span className="hotel-shell-kicker inline-flex rounded-full px-4 py-2 text-xs font-semibold uppercase tracking-[0.28em] shadow-sm">
                   Guest experience
                 </span>
-                <h2 className="mt-4 text-3xl font-bold text-[#fff1dc]">A calmer hotel-side flow</h2>
-                <p className="hotel-shell-muted mt-3 max-w-2xl text-base leading-8">The hotel branch now behaves like a hotel and lounge site: rooms are browsed by stay type, lounge offerings are shown as service highlights, and reservation requests go straight to the hotel desk.</p>
+                <h2 className="mt-4 text-3xl font-bold text-[#fff1dc]">Book your stay with us directly</h2>
+                <p className="hotel-shell-muted mt-3 max-w-2xl text-base leading-8">Browse our rooms, see what the lounge is serving, and send your request straight to the hotel desk.</p>
               </div>
               <div className="grid gap-3 sm:grid-cols-2">
                 {[
                   "Direct booking requests",
-                  "Room-first browsing",
-                  "Lounge menu presentation",
-                  "Arrival coordination support",
+                  "Rooms with photos and prices",
+                  "Lounge meals and drinks",
+                  "Help with your arrival",
                 ].map((item) => (
                   <div key={item} className="hotel-shell-card rounded-[1.25rem] px-4 py-4 text-sm font-semibold text-[#fff1dc]">
                     {item}
