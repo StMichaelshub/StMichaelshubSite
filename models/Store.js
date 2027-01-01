@@ -23,6 +23,12 @@ const StoreSchema = new mongoose.Schema(
     website: { type: String, default: "" },
     logo: { type: String, default: "" },
     locations: [LocationSchema],
+    // Set when an admin gives each location its own stock (lib/locationStock.js)
+    separateStock: {
+      since: { type: Date },
+      mainLocationId: { type: mongoose.Schema.Types.ObjectId },
+      by: { type: String },
+    },
     shippingBaseCost: { type: Number, default: 2000 },
     shippingRatePerKm: { type: Number, default: 100 },
     shippingFallbackCost: { type: Number, default: 2000 },
